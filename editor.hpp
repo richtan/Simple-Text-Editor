@@ -10,6 +10,7 @@
 #include <FL/Fl_Menu_Item.H>
 #include <FL/Fl_Return_Button.H>
 #include <FL/Fl_Text_Buffer.H>
+#include <FL/Fl_Text_Display.H>
 #include <FL/Fl_Text_Editor.H>
 #include <FL/fl_ask.H>
 
@@ -19,6 +20,7 @@ extern char filename[256];
 extern Fl_Text_Buffer *textbuf;
 extern int loading;
 extern char title[256];
+extern Fl_Text_Buffer *stylebuf;
 
 // EditorWindow class declaration
 class EditorWindow : public Fl_Double_Window {
@@ -64,6 +66,10 @@ int check_save(void);
 void load_file(char *newfile, int ipos);
 void save_file(char *newfile);
 void set_title(Fl_Window *w);
+
+// Style functions
+void style_update(int, int, int, int, const char *, void *);
+void style_parse(const char *, char *, int);
 
 // Menu items
 extern Fl_Menu_Item menuitems[];
